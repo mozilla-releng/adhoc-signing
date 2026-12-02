@@ -1,12 +1,12 @@
 artifact-name: mozregression-gui-unsigned.exe
 bug: 0
 fetch:
-  url: https://github.com/mozilla/mozregression/releases/download/7.7.0/mozregression-gui-unsigned.exe
-filesize: 39666928
+  url: https://github.com/mozilla/mozregression/releases/download/7.8.0/mozregression-gui-unsigned.exe
+filesize: 39672843
 private-artifact: false
 product: mozregression
-reason: Sign application bundle for mozregression 7.7.0.
-requestor: Zeid Zabaneh <zeid@mozilla.com>
-sha256: 9afed05d8fa78c0ff6e0465d111dc92ef8a75781cf0be5f9ad09a0a9be390163
+reason: Sign application bundle for mozregression 7.8.0.
+requestor: Ollie Hensman-Crook <ohensmancrook@mozilla.com>
+sha256: 6efa421db565a4b4cdf944279ad6f1dd7a0a754e4bccf1c1fb4401ee9d157e09
 signing-formats:
 - gcp_prod_autograph_authenticode_202412
