@@ -158,6 +158,7 @@ def build_push_apk_payload(config, task, task_def):
         Optional("single-file-globs"): [str],
         Required("product"): str,
         Optional("hardened-sign-config"): [{str: object}],
+        Optional("provisioning-profile-config"): [{str: str}],
     },
 )
 def build_scriptworker_mac_signing_payload(config, task, task_def):
@@ -171,7 +172,7 @@ def build_scriptworker_mac_signing_payload(config, task, task_def):
     }
 
     task_def["payload"]["behavior"] = worker["mac-behavior"]
-    for key in ("product", "hardened-sign-config"):
+    for key in ("product", "hardened-sign-config", "provisioning-profile-config"):
         if key in worker:
             task_def["payload"][key] = worker[key]
 
