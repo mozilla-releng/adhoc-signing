@@ -1,0 +1,12 @@
+---
+bug: 2098735
+sha256: f81e426c6c9ca3c6f879f9c4d6b6af7261e14e4ebc3ae07b134e302fc43f101f
+filesize: 119944135
+private-artifact: false
+signing-formats: ["gcp_prod_autograph_authenticode_202412"]
+requestor: Ben Hearsum <ben@mozilla.com>"
+reason: sign MozillaBuild 4.3
+artifact-name: MozillaBuildSetup-4.3.0-rc1.exe
+fetch:
+    type: static-url
+    url: https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-4.3.0-rc1-unsigned.exe
