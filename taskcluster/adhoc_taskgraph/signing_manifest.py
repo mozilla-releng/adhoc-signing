@@ -28,7 +28,7 @@ SUPPORTED_SIGNING_FORMATS = (
     "gcp_prod_autograph_gpg",
     "gcp_prod_autograph_xpi",
     "gcp_prod_autograph_apk",
-    "gcp_prod_autograph_widevine", 
+    "gcp_prod_autograph_widevine",
     "gcp_prod_autograph_omnija",
     "gcp_prod_autograph_apk",
 )
@@ -37,6 +37,12 @@ SUPPORTED_SIGNING_CERTS = (
     "dep-signing",
     "nightly-signing",
     "release-signing",
+)
+
+# iscript only reads provisioning-profile-config in these behaviors
+HARDENED_MAC_BEHAVIORS = (
+    "mac_sign_hardened",
+    "mac_sign_and_pkg_hardened",
 )
 
 base_schema = Schema(
@@ -65,6 +71,14 @@ base_schema = Schema(
         Optional("mac-behavior"): str,
         Optional("signingscript-notarization"): bool,
         Optional("hardened-sign-config"): [{str: object}],
+        # Passed verbatim to iscript: profile_name is a file in the worker's
+        # provisionprofiles directory, target_path is relative to the .app root
+        Optional("provisioning-profile-config"): [
+            {
+                Required("profile_name"): str,
+                Required("target_path"): str,
+            }
+        ],
         Optional("product"): str,
         Optional("single-file-globs"): [str],
     }
@@ -83,6 +97,13 @@ def check_manifest(manifest):
         assert len(manifest["signing-formats"]) == 1
         assert manifest["signing-formats"][0] == "macapp"
         assert manifest["product"] == "mozillavpn"
+
+    if "provisioning-profile-config" in manifest:
+        assert manifest.get("mac-behavior") in HARDENED_MAC_BEHAVIORS, (
+            f"{manifest['manifest_name']}: provisioning-profile-config requires "
+            f"mac-behavior to be one of {HARDENED_MAC_BEHAVIORS}, "
+            f"got {manifest.get('mac-behavior')!r}"
+        )
 
 
 @cache

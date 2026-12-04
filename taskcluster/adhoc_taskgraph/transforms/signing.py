@@ -95,6 +95,13 @@ def build_signing_task(config, tasks):
             if key in manifest:
                 task["worker"][key] = manifest[key]
 
+        # Provisioning profiles are bound to the production signing cert
+        # and only installed on prod mac signing workers. One day this may change.
+        if "provisioning-profile-config" in manifest and config.params["level"] == "3":
+            task["worker"]["provisioning-profile-config"] = manifest[
+                "provisioning-profile-config"
+            ]
+
         task.setdefault("label", f"{config.kind}-{manifest_name}")
         task.setdefault("extra", {})["manifest-name"] = manifest_name
         task["index"]["type"] = task["index"]["type"].format(signing_cert=signing_cert)
