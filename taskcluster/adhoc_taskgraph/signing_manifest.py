@@ -81,6 +81,7 @@ base_schema = Schema(
         ],
         Optional("product"): str,
         Optional("single-file-globs"): [str],
+        Optional("widevine-extra-blessed"): [str],
     }
 )
 
@@ -103,6 +104,16 @@ def check_manifest(manifest):
             f"{manifest['manifest_name']}: provisioning-profile-config requires "
             f"mac-behavior to be one of {HARDENED_MAC_BEHAVIORS}, "
             f"got {manifest.get('mac-behavior')!r}"
+        )
+
+    if "widevine-extra-blessed" in manifest:
+        assert any("widevine" in f for f in manifest["signing-formats"]), (
+            f"{manifest['manifest_name']}: widevine-extra-blessed requires a "
+            "widevine signing format"
+        )
+        assert "mac-behavior" not in manifest, (
+            f"{manifest['manifest_name']}: widevine-extra-blessed is not "
+            "supported with mac-behavior"
         )
 
 

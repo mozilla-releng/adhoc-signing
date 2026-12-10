@@ -43,6 +43,7 @@ def _set_task_scopes(config, worker, task_def):
                 Required("paths"): [str],
                 # Signing formats to use on each of the paths
                 Required("formats"): [str],
+                Optional("widevine_extra_blessed"): [str],
             }
         ],
         Optional("product"): str,

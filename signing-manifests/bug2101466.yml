@@ -1,0 +1,14 @@
+---
+bug: 2101466
+sha256: 03ba028fcca83d5e631b01c8f61ecb5dee73ff51bb5e392c4656448dbf303573
+filesize: 147939952
+private-artifact: false
+signing-formats: ["gcp_prod_autograph_authenticode_202412", "gcp_prod_autograph_widevine"]
+signing-cert: nightly-signing
+widevine-extra-blessed: ["firefox.exe"]
+requestor: Bob Owen <bobowencode@gmail.com>
+reason: sign Firefox Nightly 164.0a1 20261210101207 win64 with firefox.exe as a blessed Widevine file, to test streaming services with GMP processes in firefox.exe
+artifact-name: target.zip
+fetch:
+    type: static-url
+    url: https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/aEoXURszRre0PAXR9dVc0g/runs/0/artifacts/public/build/target.zip

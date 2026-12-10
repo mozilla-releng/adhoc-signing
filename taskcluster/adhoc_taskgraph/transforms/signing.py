@@ -89,6 +89,12 @@ def build_signing_task(config, tasks):
                     "mac-behavior tasks!"
                 )
             upstream_artifact["singleFileGlobs"] = manifest["single-file-globs"]
+        if "widevine-extra-blessed" in manifest and any(
+            "widevine" in f for f in upstream_artifact["formats"]
+        ):
+            upstream_artifact["widevine_extra_blessed"] = manifest[
+                "widevine-extra-blessed"
+            ]
         task["worker"]["upstream-artifacts"] = [upstream_artifact]
         # Optional keys (will be validated by worker-type schema)
         for key in ("mac-behavior", "product", "hardened-sign-config"):
