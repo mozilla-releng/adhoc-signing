@@ -221,6 +221,9 @@ tasks:
                                   - $if: 'isPullRequest'
                                     then:
                                         ADHOC_PULL_REQUEST_NUMBER: '${event.pull_request.number}'
+                                  - $if: 'tasks_for == "github-issue-comment"'
+                                    then:
+                                        ADHOC_TASKCLUSTER_COMMENT: '${event.taskcluster_comment}'
                                   - $if: 'tasks_for in ["action", "pr-action"]'
                                     then:
                                         ACTION_TASK_GROUP_ID: '${action.taskGroupId}'  # taskGroupId of the target task
@@ -305,7 +308,4 @@ tasks:
                           - $if: 'tasks_for == "cron"'
                             then:
                                 cron: {$json: {$eval: 'cron'}}
-                          - tasks_for:
-                                $if: 'tasks_for == "github-issue-comment"'
-                                then: 'github-pull-request'
-                                else: '${tasks_for}'
+                          - tasks_for: '${tasks_for}'
