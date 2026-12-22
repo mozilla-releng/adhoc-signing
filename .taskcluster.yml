@@ -221,6 +221,7 @@ tasks:
                                   - $if: 'isPullRequest'
                                     then:
                                         ADHOC_PULL_REQUEST_NUMBER: '${event.pull_request.number}'
+                                        ADHOC_TASKCLUSTER_COMMENT: '${event["taskcluster_comment"]}'
                                   - $if: 'tasks_for in ["action", "pr-action"]'
                                     then:
                                         ACTION_TASK_GROUP_ID: '${action.taskGroupId}'  # taskGroupId of the target task
@@ -243,14 +244,6 @@ tasks:
                               - -cx
                               - $let:
                                     extraArgs: {$if: 'tasks_for == "cron"', then: '${cron.quoted_args}', else: ''}
-                                    # a `/taskcluster ci` comment asks for the CI of
-                                    # the pull request it was made on, so let
-                                    # taskgraph generate the exact same graph it
-                                    # would for a trusted pull request
-                                    decisionTasksFor:
-                                        $if: 'tasks_for == "github-issue-comment"'
-                                        then: 'github-pull-request'
-                                        else: '${tasks_for}'
                                 in:
                                     $if: 'tasks_for in ["action", "pr-action"]'
                                     then: >
@@ -267,7 +260,7 @@ tasks:
                                         --owner='${ownerEmail}'
                                         --level='${level}'
                                         --repository-type=git
-                                        --tasks-for='${decisionTasksFor}'
+                                        --tasks-for='${tasks_for}'
                                         --base-repository='${baseRepoUrl}'
                                         --base-ref='${base_ref}'
                                         --base-rev='${base_sha}'
@@ -305,7 +298,4 @@ tasks:
                           - $if: 'tasks_for == "cron"'
                             then:
                                 cron: {$json: {$eval: 'cron'}}
-                          - tasks_for:
-                                $if: 'tasks_for == "github-issue-comment"'
-                                then: 'github-pull-request'
-                                else: '${tasks_for}'
+                          - tasks_for: '${tasks_for}'
